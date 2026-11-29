@@ -537,13 +537,13 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     if (path === "/api/health" && request.method === "GET") {
       return json({ ok: true, service: "talk2me-sync", time: Date.now() });
     }
-    if (path === "/api/auth/signup" && request.method === "POST") return signup(request, env);
-    if (path === "/api/auth/login" && request.method === "POST") return login(request, env);
-    if (path === "/api/auth/logout" && request.method === "POST") return logout(request, env);
-    if (path === "/api/auth/me" && request.method === "GET") return me(request, env);
-    if (path === "/api/auth/sessions") return sessions(request, env);
-    if (path === "/api/auth/account" && request.method === "DELETE") return deleteAccount(request, env);
-    if (path === "/api/sync") return sync(request, env);
+    if (path === "/api/auth/signup" && request.method === "POST") return await signup(request, env);
+    if (path === "/api/auth/login" && request.method === "POST") return await login(request, env);
+    if (path === "/api/auth/logout" && request.method === "POST") return await logout(request, env);
+    if (path === "/api/auth/me" && request.method === "GET") return await me(request, env);
+    if (path === "/api/auth/sessions") return await sessions(request, env);
+    if (path === "/api/auth/account" && request.method === "DELETE") return await deleteAccount(request, env);
+    if (path === "/api/sync") return await sync(request, env);
     throw new ApiError("Not found.", 404);
   } catch (error) {
     if (error instanceof ApiError) return fail(error.message, error.status);
