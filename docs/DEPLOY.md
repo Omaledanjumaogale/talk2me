@@ -102,7 +102,7 @@ Cloudflare DNS dashboard instead of retrying the API.
 
 ## 6. Continuous deployment with GitHub Actions
 
-The repo includes `.github/workflows/deploy.yml`. It builds, applies D1 migrations, and deploys on every push to `main`.
+The repo includes `.github/workflows/deploy.yml`. Once configured, it builds, applies D1 migrations, and deploys on every push to `main`. Until the secrets below exist, the job exits successfully with a notice instead of failing.
 
 Add two repository secrets (Settings → Secrets and variables → Actions):
 
