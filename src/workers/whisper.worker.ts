@@ -3,19 +3,44 @@ import { Tensor, env, pipeline, type AutomaticSpeechRecognitionPipeline } from "
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
-const wasm = (env.backends.onnx as {
-  wasm?: { numThreads?: number; wasmPaths?: string | { wasm?: string; mjs?: string } };
-}).wasm;
+type WasmRuntime = {
+  numThreads?: number;
+  wasmPaths?: string | { wasm?: string; mjs?: string };
+  wasmBinary?: ArrayBufferLike | Uint8Array;
+};
+const wasm = (env.backends.onnx as { wasm?: WasmRuntime }).wasm;
+const runtimeBase = new URL("../", self.location.href);
 if (wasm) {
   wasm.numThreads = 1;
   // Workers do not get the library's automatic local-path detection, which
   // otherwise points at a CDN. Keep the runtime on this origin so the service
   // worker can cache it and the engine keeps working offline.
-  const base = new URL("../", self.location.href);
   wasm.wasmPaths = {
-    wasm: new URL("ort/ort-wasm-simd-threaded.wasm", base).href,
-    mjs: new URL("ort/ort-wasm-simd-threaded.mjs", base).href
+    mjs: new URL("ort/ort-wasm-simd-threaded.asyncify.mjs", runtimeBase).href
   };
+}
+
+let runtimeReady: Promise<void> | null = null;
+
+async function ensureRuntime(): Promise<void> {
+  if (!wasm || wasm.wasmBinary) return;
+  if (!runtimeReady) {
+    runtimeReady = (async () => {
+      // The asyncify binary is 26 MB, above Cloudflare Pages' 25 MiB per-file
+      // limit. Fetch the gzipped copy and expand it here before ORT starts.
+      const response = await fetch(new URL("ort/ort-wasm-simd-threaded.asyncify.wasm.gz", runtimeBase));
+      if (!response.ok || !response.body) {
+        throw new Error(`The voice engine could not download (HTTP ${response.status}).`);
+      }
+      const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+      const binary = await new Response(stream).arrayBuffer();
+      wasm.wasmBinary = new Uint8Array(binary);
+    })().catch((error) => {
+      runtimeReady = null;
+      throw error;
+    });
+  }
+  return runtimeReady;
 }
 
 let loadedModel = "";
@@ -45,6 +70,7 @@ async function getPipeline(modelId: string, id: number): Promise<AutomaticSpeech
   }
 
   post({ type: "status", id, stage: "loading", progress: 0, detail: "Warming up the on-device engine…" });
+  await ensureRuntime();
 
   transcriber = await pipeline("automatic-speech-recognition", modelId, {
     dtype: "q8",

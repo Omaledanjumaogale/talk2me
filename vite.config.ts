@@ -76,7 +76,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\.wasm$/.test(url.pathname),
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /\.wasm(\.gz)?$/.test(url.pathname),
             handler: "CacheFirst",
             options: {
               cacheName: "talk2me-runtime-wasm",

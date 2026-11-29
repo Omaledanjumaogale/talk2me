@@ -87,9 +87,15 @@ Wrangler reads the D1 binding from `wrangler.toml`. Confirm it once in the Pages
 
 In the Pages project: **Custom domains** → **Set up a custom domain** → `talk2me.ewinproject.org`.
 
-If `ewinproject.org` is already on the same Cloudflare account, Pages creates the proxied CNAME automatically.
-If it is on another account or registrar, add the CNAME Pages shows at your DNS provider. Keep it proxied (orange cloud).
-HTTPS is issued automatically after DNS resolves.
+The domain is already attached to the `talk2me` project, but Cloudflare shows **pending** until this record exists in the
+`ewinproject.org` zone:
+
+| Type | Name | Target | Proxy | TTL |
+|---|---|---|---|---|
+| CNAME | `talk2me` | `talk2me-6d4.pages.dev` | Proxied (orange cloud) | Auto |
+
+Add it at **Cloudflare dashboard → ewinproject.org → DNS → Records → Add record**. HTTPS is issued automatically after DNS
+resolves. Then open the Pages project's **Custom domains** tab and retry activation if it does not refresh on its own.
 
 A token that can deploy Pages does not necessarily have DNS write access. If the automatic record fails, add the record in the
 Cloudflare DNS dashboard instead of retrying the API.
@@ -116,7 +122,8 @@ the app or want migrations to run in CI.
 
 ## 7. Verify the deployment
 
-- `https://talk2me.ewinproject.org/` loads over HTTPS.
+- `https://talk2me-6d4.pages.dev/` loads over HTTPS.
+- `https://talk2me.ewinproject.org/` loads after its CNAME record is added.
 - The install prompt appears in Chrome/Edge; Safari shows **Add to Home Screen**.
 - `/api/health` returns `{"ok":true}`.
 - Sign up, save a note, reload, and confirm the note returns.
@@ -127,7 +134,7 @@ the app or want migrations to run in CI.
 
 ## Security notes
 
-- Passwords use PBKDF2-SHA-256 with 150,000 iterations and a random salt.
+- Passwords use PBKDF2-SHA-256 with 100,000 iterations and a random salt. This is the maximum Cloudflare Workers WebCrypto accepts; higher counts fail at runtime.
 - Sessions are random, hashed at rest, and delivered in an HttpOnly, SameSite=Lax cookie.
 - The API checks same-origin browser requests and caps request bodies at 3 MB.
 - `public/_headers` sets CSP, HSTS, frame, referrer, and permissions headers.

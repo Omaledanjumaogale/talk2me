@@ -6,7 +6,7 @@ Talk2Me is an installable, offline-first voice studio for desktop and mobile. Ta
 
 > An independent, open-source tribute to [Handy](https://github.com/cjpais/Handy), rebuilt as a cross-platform installable web app.
 
-**Live app:** [talk2me.ewinproject.org](https://talk2me.ewinproject.org) · **Source:** [github.com/Omaledanjumaogale/talk2me](https://github.com/Omaledanjumaogale/talk2me)
+**Live app:** [talk2me-6d4.pages.dev](https://talk2me-6d4.pages.dev/) · **Custom domain:** `talk2me.ewinproject.org` (activation pending one DNS record) · **Source:** [github.com/Omaledanjumaogale/talk2me](https://github.com/Omaledanjumaogale/talk2me)
 
 ![Talk2Me voice studio on desktop](docs/desktop-studio.png)
 
@@ -52,7 +52,7 @@ Talk2Me is a [Progressive Web App](https://web.dev/explore/progressive-web-apps)
 
 ### Desktop (Chrome, Edge, Brave)
 
-1. Open [talk2me.ewinproject.org](https://talk2me.ewinproject.org) in your browser.
+1. Open [talk2me-6d4.pages.dev](https://talk2me-6d4.pages.dev/) in your browser. Once the custom domain is active, use [talk2me.ewinproject.org](https://talk2me.ewinproject.org) instead.
 2. Click the **install icon** in the address bar, or open the browser menu and choose **Install Talk2Me**.
 3. Launch it from your desktop or app menu. It opens in its own window and keeps working offline.
 
@@ -125,10 +125,10 @@ Talk2Me is fully usable without an account. Everything below is opt-in.
 - Conflicts use last-write-wins by note `updatedAt`; deletions use tombstones so a removed note does not come back from another device.
 - A draft only moves when it is newer on the other device. Empty drafts never overwrite a real one.
 - The local library remains available offline and after signing out. Deleting the cloud account leaves local notes under your control.
-- Passwords are salted and hashed with PBKDF2-SHA-256 (150,000 iterations); sessions live in an HttpOnly cookie.
+- Passwords are salted and hashed with PBKDF2-SHA-256 (100,000 iterations, the Workers WebCrypto maximum); sessions live in an HttpOnly cookie.
 - There is currently no email verification or password reset. Keep your password safe, and use a password manager.
 
-Read the full [privacy policy](https://talk2me.ewinproject.org/privacy) or the [self-hosting guide](docs/DEPLOY.md).
+Read the full [privacy policy](https://talk2me-6d4.pages.dev/privacy) or the [self-hosting guide](docs/DEPLOY.md).
 
 ---
 
@@ -225,7 +225,7 @@ If the bridge throws or returns `{ ok: false }`, Talk2Me falls back to the clipb
 - Clearing site data removes local notes and cached models. Export anything you want to keep first.
 - The app uses the microphone only after you press record or choose an audio file.
 
-The complete policy is at [talk2me.ewinproject.org/privacy.html](https://talk2me.ewinproject.org/privacy).
+The complete policy is at [talk2me-6d4.pages.dev/privacy](https://talk2me-6d4.pages.dev/privacy).
 
 ---
 

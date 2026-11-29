@@ -76,7 +76,8 @@ interface SessionContext {
 const COOKIE_NAME = "t2m_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const SESSION_REFRESH_MS = 5 * 60 * 1000;
-const PASSWORD_ITERATIONS = 150000;
+// Cloudflare Workers' WebCrypto rejects PBKDF2 counts above 100,000.
+const PASSWORD_ITERATIONS = 100000;
 const MAX_BODY_BYTES = 3_000_000;
 const MAX_NOTES = 300;
 const MAX_DELETIONS = 500;
