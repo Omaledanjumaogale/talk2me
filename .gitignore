@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+upstream/
+handy-upstream/
+handy.zip
+*.log
+.vite
+screenshots/
+public/ort/
+tmp/
+.wrangler/
+.dev.vars

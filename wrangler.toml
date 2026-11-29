@@ -1,0 +1,8 @@
+name = "talk2me"
+compatibility_date = "2025-11-28"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "talk2me-db"
+database_id = "c930f8ca-3d97-4689-8990-156934f5c3a6"
