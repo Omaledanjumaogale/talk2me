@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 import path from "node:path";
 
 const sourceDir = path.join(process.cwd(), "node_modules", "onnxruntime-web", "dist");
-const targetDir = path.join(process.cwd(), "public", "ort");
+const targetDir = path.join(process.cwd(), "static", "ort");
 await rm(targetDir, { recursive: true, force: true });
 await mkdir(targetDir, { recursive: true });
 

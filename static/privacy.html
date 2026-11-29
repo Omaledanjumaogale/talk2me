@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <title>Privacy — Talk2Me</title>
+    <meta name="description" content="How Talk2Me handles your voice, notes, and account data. Audio stays on your device. Only text syncs." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #f4f0e8;
+        --surface: #fffdf9;
+        --surface-soft: #f9f5ed;
+        --ink: #191420;
+        --ink-soft: #4e4758;
+        --muted: #8b8294;
+        --line: rgba(28, 22, 37, 0.12);
+        --coral: #ff6b4a;
+        --coral-deep: #e9502f;
+        --mint: #5fd4ad;
+        --success: #188a64;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121017;
+          --surface: #1d1925;
+          --surface-soft: #241f2e;
+          --ink: #f7f1e9;
+          --ink-soft: #c9c1d1;
+          --muted: #91899f;
+          --line: rgba(255, 247, 236, 0.12);
+          --coral: #ff8164;
+          --coral-deep: #ff6746;
+          --success: #72dfb5;
+          color-scheme: dark;
+        }
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        font-family: var(--sans);
+        color: var(--ink);
+        background:
+          radial-gradient(55vw 42vw at 8% -8%, rgba(255, 200, 87, 0.15), transparent 62%),
+          radial-gradient(45vw 40vw at 100% 0%, rgba(119, 102, 239, 0.1), transparent 62%),
+          var(--bg);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .shell { width: min(920px, calc(100% - 40px)); margin: 0 auto; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        font-size: 19px;
+      }
+      .brand img { width: 34px; height: 34px; border-radius: 10px; }
+      .brand em { color: var(--coral); font-style: normal; }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+      .back:hover { background: var(--surface); color: var(--ink); transform: translateY(-1px); }
+      main { padding: 54px 0 70px; }
+      .eyebrow {
+        color: var(--coral);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 12px 0 15px;
+        font-family: var(--serif);
+        font-size: clamp(46px, 8vw, 76px);
+        font-weight: 500;
+        line-height: 0.96;
+        letter-spacing: -0.055em;
+      }
+      h1 em { color: var(--coral); font-style: italic; }
+      .lede { max-width: 62ch; color: var(--ink-soft); font-size: 15px; }
+      .meta { margin-top: 14px; color: var(--muted); font-size: 11px; }
+      .summary {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr);
+        gap: 15px;
+        margin: 35px 0 40px;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 24px 55px -38px rgba(35, 24, 52, 0.36);
+      }
+      .summary-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: color-mix(in srgb, var(--mint) 22%, transparent);
+        color: var(--success);
+        font-size: 22px;
+      }
+      .summary strong { display: block; margin-bottom: 4px; font-size: 13px; }
+      .summary p { margin: 0; color: var(--ink-soft); font-size: 12.5px; }
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0 0 45px;
+      }
+      .principle {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 72%, transparent);
+      }
+      .principle strong { display: block; font-size: 11px; margin-bottom: 3px; }
+      .principle span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      h2 {
+        margin: 39px 0 10px;
+        font-family: var(--serif);
+        font-size: 27px;
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+      h2 .num {
+        display: inline-block;
+        margin-right: 8px;
+        color: var(--coral);
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        vertical-align: middle;
+      }
+      p, li { color: var(--ink-soft); font-size: 13.5px; }
+      ul { margin: 10px 0 0; padding-left: 19px; }
+      li { margin: 7px 0; }
+      li::marker { color: var(--coral); }
+      strong { color: var(--ink); }
+      .callout {
+        margin: 22px 0;
+        padding: 17px 19px;
+        border-left: 3px solid var(--coral);
+        border-radius: 0 12px 12px 0;
+        background: var(--surface-soft);
+        color: var(--ink-soft);
+        font-size: 12.5px;
+      }
+      .callout strong { color: var(--ink); }
+      .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 16px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+      th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+      th { font-size: 9px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--surface-soft); }
+      tr:last-child td { border-bottom: 0; }
+      td { color: var(--ink-soft); }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--mint) 20%, transparent);
+        color: var(--success);
+        font-size: 9px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+      .pill.warn { background: color-mix(in srgb, var(--coral) 14%, transparent); color: var(--coral-deep); }
+      .contact {
+        margin-top: 45px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+      }
+      .contact h2 { margin-top: 0; }
+      .contact a { color: var(--coral-deep); font-weight: 700; text-underline-offset: 3px; }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 24px 0 36px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 10px;
+      }
+      footer a { color: var(--ink-soft); text-decoration: none; font-weight: 700; }
+      @media (max-width: 680px) {
+        .shell { width: calc(100% - 28px); }
+        header { padding: 17px 0; }
+        .brand { font-size: 17px; }
+        .brand img { width: 30px; height: 30px; }
+        .back { font-size: 10px; padding: 7px 10px; }
+        main { padding: 36px 0 50px; }
+        .lede { font-size: 13.5px; }
+        .summary { grid-template-columns: 38px minmax(0, 1fr); padding: 17px; gap: 12px; border-radius: 18px; margin: 27px 0 31px; }
+        .summary-icon { width: 38px; height: 38px; border-radius: 12px; font-size: 18px; }
+        .principles { grid-template-columns: 1fr; gap: 8px; margin-bottom: 34px; }
+        .principle { padding: 14px; }
+        h2 { font-size: 24px; margin-top: 32px; }
+        p, li { font-size: 12.5px; }
+        .contact { padding: 18px; }
+        footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+      }
+      @media print {
+        body { background: #fff; }
+        .back, footer { display: none; }
+        main { padding: 20px 0; }
+        .summary, .contact { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/">
+          <img src="/logo-mark.svg" alt="" />
+          <span>talk<em>2</em>me</span>
+        </a>
+        <a class="back" href="/">← Back to the studio</a>
+      </header>
+      <main>
+        <span class="eyebrow">Privacy, in plain words</span>
+        <h1>Your voice belongs <em>to you.</em></h1>
+        <p class="lede">
+          Talk2Me is built so you can think out loud without handing over a recording.
+          Here is exactly what stays on your device, what syncs when you choose an account,
+          and how to take it all back.
+        </p>
+        <p class="meta">Last updated: November 2026 · Applies to talk2me.ewinproject.org and the installed app</p>
+
+        <div class="summary">
+          <span class="summary-icon" aria-hidden="true">✓</span>
+          <div>
+            <strong>The short version</strong>
+            <p>
+              Audio is transcribed on your device and is never uploaded. If you create an account,
+              only text notes and your current draft sync. You can use everything offline without an account.
+            </p>
+          </div>
+        </div>
+
+        <div class="principles">
+          <div class="principle"><strong>Audio stays local</strong><span>Recordings and model processing never leave your device.</span></div>
+          <div class="principle"><strong>Text is optional</strong><span>Accounts exist only to carry notes between your screens.</span></div>
+          <div class="principle"><strong>You can leave</strong><span>Delete your account and cloud copy from the Account page.</span></div>
+        </div>
+
+        <h2><span class="num">01</span>What stays on your device</h2>
+        <p>
+          Talk2Me performs speech recognition locally using a Whisper model downloaded into your browser or app.
+          Unless you deliberately press a download button, none of the following leaves your device:
+        </p>
+        <ul>
+          <li><strong>Audio and microphone input.</strong> Recordings are processed in memory and are not uploaded, stored as sound files, or sent to a transcription service.</li>
+          <li><strong>Your saved notes and current draft.</strong> They live in this browser’s IndexedDB or local storage until you export, delete, or sync them.</li>
+          <li><strong>Settings and model files.</strong> Your theme, model choice, language, and downloaded model are kept locally.</li>
+        </ul>
+        <div class="callout">
+          <strong>Installed app, same rule.</strong> The installable version runs the same on-device engine.
+          Installing Talk2Me does not turn on audio uploads.
+        </div>
+
+        <h2><span class="num">02</span>What syncs if you create an account</h2>
+        <p>
+          An account is optional. When you sign in, Talk2Me asks the sync service to keep a text copy so your
+          notes appear on another phone, laptop, or browser. This is the complete list of what is stored:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Why</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr><td>Email address</td><td>To identify your account and sign you in</td><td>Cloud database</td></tr>
+              <tr><td>Display name (optional)</td><td>To greet you in the app</td><td>Cloud database</td></tr>
+              <tr><td>Password hash and random salt</td><td>To check your password without storing it</td><td>Cloud database</td></tr>
+              <tr><td>Note title, text, timestamps, duration, language, model label</td><td>To restore your library and draft on your other devices</td><td>Cloud database</td></tr>
+              <tr><td>Draft title and text</td><td>To continue an unfinished thought elsewhere</td><td>Cloud database</td></tr>
+              <tr><td>Session token, device user-agent, timestamps</td><td>To keep you signed in and list your devices</td><td>Cloud database + HttpOnly cookie</td></tr>
+              <tr><td>Microphone audio</td><td><span class="pill">Never uploaded</span></td><td>Stays on your device</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Synced notes are text only. Talk2Me does not upload audio, contacts, calendar data, files, or anything
+          you do not type or dictate into a note.
+        </p>
+
+        <h2><span class="num">03</span>What we do not do</h2>
+        <ul>
+          <li>No advertising, profiling, or sale of personal data.</li>
+          <li>No third-party analytics or tracking pixels in the app.</li>
+          <li>No training of speech or language models on your notes or audio.</li>
+          <li>No background listening. The microphone is used only while you are recording.</li>
+        </ul>
+
+        <h2><span class="num">04</span>Cookies and local storage</h2>
+        <p>
+          Talk2Me does not use advertising cookies. It uses a small amount of storage that is necessary for the app to work:
+        </p>
+        <ul>
+          <li><strong><code>t2m_session</code></strong> — an HttpOnly, SameSite=Lax cookie that keeps you signed in for up to 30 days. It is marked Secure on HTTPS. Signing out deletes the session.</li>
+          <li><strong>Local browser storage</strong> — your notes, draft, theme, model choice, downloaded-model flag, and deletion markers. This stays on the device unless you sign in and sync.</li>
+          <li><strong>Service-worker caches</strong> — the app shell and model files needed for offline use.</li>
+        </ul>
+
+        <h2><span class="num">05</span>Where your data lives</h2>
+        <p>
+          The website and sync API are hosted on Cloudflare Pages, with account and note data stored in
+          Cloudflare D1. Traffic is encrypted with TLS. Cloudflare processes technical request data under its own
+          privacy terms as our infrastructure provider. Your audio is not part of that data because it never leaves
+          your device.
+        </p>
+
+        <h2><span class="num">06</span>How long we keep things</h2>
+        <ul>
+          <li><strong>While your account is open:</strong> synced notes, drafts, account details, and active sessions are kept so sync works.</li>
+          <li><strong>Deletion markers:</strong> when you delete a note, a small marker is kept for up to 180 days so the deletion can reach your other devices. It contains only the note ID and a timestamp.</li>
+          <li><strong>After you delete your account:</strong> the live account, notes, draft, and sessions are removed immediately. Residual copies in infrastructure backups expire on Cloudflare’s backup schedule.</li>
+          <li><strong>On your device:</strong> local notes remain until you delete them or clear the site’s storage. Deleting your cloud account does not erase local notes.</li>
+        </ul>
+
+        <h2><span class="num">07</span>Security</h2>
+        <p>
+          Passwords are salted and hashed with PBKDF2-SHA-256 before they are stored; plaintext passwords are never
+          written to the database. Sessions use random, hashed tokens in HttpOnly cookies, and the sync API accepts
+          same-origin browser requests. No system is perfect, so use a unique password and sign out devices you no
+          longer use from the Account page.
+        </p>
+        <p>
+          Talk2Me currently has no email verification or password-reset flow. If you lose your password, you can
+          still use the app locally, but the synced cloud copy cannot be recovered through self-service.
+        </p>
+
+        <h2><span class="num">08</span>Your choices</h2>
+        <ul>
+          <li><strong>Use it without an account.</strong> Transcription, notes, and exports work entirely offline.</li>
+          <li><strong>Export anytime.</strong> Every note can be downloaded as Markdown or DOCX.</li>
+          <li><strong>Sign out one device or all of them.</strong> The Account page lists active sessions and lets you revoke them.</li>
+          <li><strong>Delete your account.</strong> The Account page removes the cloud account, synced notes, draft, and sessions. Local notes are left under your control.</li>
+          <li><strong>Clear local data.</strong> Clear site data in your browser settings, or delete individual notes in the Library.</li>
+        </ul>
+
+        <h2><span class="num">09</span>Children</h2>
+        <p>
+          Talk2Me is a general-purpose writing tool and is not directed to children under 13. We do not knowingly
+          collect account information from children. If you believe a child created an account, use the account
+          deletion tool or contact us so it can be removed.
+        </p>
+
+        <h2><span class="num">10</span>Changes to this policy</h2>
+        <p>
+          If the way Talk2Me handles data changes, this page will be updated and the date at the top will change.
+          Material changes will be called out in the app rather than slipped in quietly.
+        </p>
+
+        <div class="contact">
+          <h2><span class="num">11</span>Questions or requests</h2>
+          <p>
+            Open an issue at
+            <a href="https://github.com/Omaledanjumaogale/talk2me/issues" target="_blank" rel="noreferrer">github.com/Omaledanjumaogale/talk2me</a>
+            for privacy questions, deletion help, or anything unclear on this page.
+          </p>
+        </div>
+      </main>
+      <footer>
+        <span>Talk2Me — private voice to text. Audio stays on-device.</span>
+        <span><a href="/">Studio</a> · <a href="https://github.com/Omaledanjumaogale/talk2me" target="_blank" rel="noreferrer">Source</a></span>
+      </footer>
+    </div>
+  </body>
+</html>

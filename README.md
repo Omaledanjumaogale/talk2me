@@ -81,7 +81,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints — usually `http://localhost:5173`.
+Open the URL the SvelteKit dev server prints — usually `http://localhost:5173`.
 
 ### Production build
 
@@ -90,7 +90,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` type-checks the project, copies the ONNX Runtime WASM assets into `public/ort/`, and produces an installable PWA in `dist/`. Serve that folder over HTTPS.
+`npm run build` type-checks the SvelteKit project, copies the ONNX Runtime WASM assets into `static/ort/`, and produces the installable PWA in `dist/`. Serve that folder over HTTPS.
 
 ### Useful scripts
 
@@ -99,8 +99,8 @@ npm run preview
 | `npm run dev` | Start the development server. |
 | `npm run build` | Type-check and build the production PWA. |
 | `npm run preview` | Preview the production build locally. |
-| `npm run check` | Run TypeScript without emitting files. |
-| `npm run assets` | Copy the ONNX Runtime WASM runtime into `public/ort/`. |
+| `npm run check` | Run Svelte and TypeScript diagnostics without emitting files. |
+| `npm run assets` | Copy the ONNX Runtime WASM runtime into `static/ort/`. |
 | `npm run icons` | Regenerate app icons from the source logo. |
 | `npm run dev:cloud` | Build and run Pages Functions + local D1 on port 8788. |
 | `npm run db:migrate:local` | Apply D1 migrations to the local database. |
@@ -324,7 +324,8 @@ Built with:
 - [Whisper](https://github.com/openai/whisper) by OpenAI — speech recognition models
 - [Transformers.js](https://github.com/huggingface/transformers.js) by Hugging Face — on-device inference
 - [ONNX Runtime Web](https://onnxruntime.ai/) by Microsoft — WASM execution
-- [React](https://react.dev/), [Vite](https://vite.dev/), [vite-plugin-pwa](https://vite-pwa-org.netlify.app/)
+- [SvelteKit](https://svelte.dev/docs/kit) and [Svelte 5](https://svelte.dev/) — application framework and reactive UI
+- [Vite](https://vite.dev/) — development server and production bundler
 - [docx](https://docx.js.org/) — Word document generation
 - [Lucide](https://lucide.dev/) — icons
 - [Fraunces](https://fonts.google.com/specimen/Fraunces) and [Manrope](https://fonts.google.com/specimen/Manrope) — typefaces

@@ -1,6 +1,6 @@
 # Deploy Talk2Me to Cloudflare Pages
 
-Talk2Me is a static Vite PWA plus a small Cloudflare Pages Functions API backed by D1.
+Talk2Me is a static SvelteKit PWA (built with `@sveltejs/adapter-static`) plus a small Cloudflare Pages Functions API backed by D1.
 The studio works without the API; accounts and text sync need the D1 binding.
 
 - **App:** Cloudflare Pages (static assets + `/api/*` Functions)
@@ -23,7 +23,7 @@ npm install
 npm run build
 ```
 
-The build runs both TypeScript checks, copies the ONNX Runtime files, and writes the PWA to `dist/`.
+The build runs Svelte and TypeScript checks, copies the ONNX Runtime files, and writes the static SvelteKit PWA to `dist/`.
 
 ## 2. Create the D1 database
 

@@ -9,7 +9,7 @@ type WasmRuntime = {
   wasmBinary?: ArrayBufferLike | Uint8Array;
 };
 const wasm = (env.backends.onnx as { wasm?: WasmRuntime }).wasm;
-const runtimeBase = new URL("../", self.location.href);
+const runtimeBase = new URL("/", self.location.origin);
 if (wasm) {
   wasm.numThreads = 1;
   // Workers do not get the library's automatic local-path detection, which

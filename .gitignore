@@ -13,3 +13,4 @@ public/ort/
 tmp/
 .wrangler/
 .dev.vars
+.svelte-kit/

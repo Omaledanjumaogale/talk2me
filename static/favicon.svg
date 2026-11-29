@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="wave" x1="166" y1="0" x2="374" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF7A59"/>
+      <stop offset=".5" stop-color="#FFC857"/>
+      <stop offset="1" stop-color="#9A8BFF"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="114" y1="96" x2="392" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF7"/>
+      <stop offset="1" stop-color="#FDF2E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="124" fill="#171321"/>
+  <rect x="104" y="92" width="304" height="242" rx="74" fill="url(#cream)"/>
+  <path d="M156 298v92c0 13.5 15.6 20.9 26 12.5l77-61.9H156z" fill="url(#cream)"/>
+  <rect x="168" y="182" width="26" height="64" rx="13" fill="url(#wave)"/>
+  <rect x="214" y="154" width="26" height="120" rx="13" fill="url(#wave)"/>
+  <rect x="260" y="134" width="26" height="160" rx="13" fill="url(#wave)"/>
+  <rect x="306" y="164" width="26" height="100" rx="13" fill="url(#wave)"/>
+  <rect x="352" y="190" width="26" height="48" rx="13" fill="url(#wave)"/>
+  <circle cx="402" cy="111" r="17" fill="#FFC857"/>
+</svg>
