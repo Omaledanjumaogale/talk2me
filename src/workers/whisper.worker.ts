@@ -121,7 +121,8 @@ async function detectLanguage(
   const start = generation.decoder_start_token_id ?? modelConfig.decoder_start_token_id;
   if (typeof start !== "number") return null;
 
-  const sample = audio.subarray(0, Math.min(audio.length, 30 * 16000));
+  // 12 s is plenty for language detection and much faster than 30 s.
+  const sample = audio.subarray(0, Math.min(audio.length, 12 * 16000));
   const inputs = await engine.processor(sample);
   const decoder_input_ids = new Tensor("int64", BigInt64Array.from([BigInt(start)]), [1, 1]);
   const output = (await engine.model({
@@ -174,10 +175,15 @@ self.onmessage = async (event: MessageEvent<Request>) => {
       });
     }
     const options: Record<string, unknown> = {
-      chunk_length_s: 30,
-      stride_length_s: 5,
+      task: "transcribe",
       return_timestamps: false
     };
+    // Only engage the sliding-window chunker for genuinely long recordings;
+    // short clips are transcribed in a single pass for maximum fidelity.
+    if (audio.length > 30 * 16000) {
+      options.chunk_length_s = 30;
+      options.stride_length_s = 5;
+    }
     if (language) options.language = language;
 
     const result = (await engine(audio, options)) as { text?: string } | { text?: string }[];

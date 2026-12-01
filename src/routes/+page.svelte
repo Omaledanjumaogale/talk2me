@@ -12,7 +12,7 @@
   import Toasts from "$lib/components/Toasts.svelte";
   import Onboarding from "$lib/components/Onboarding.svelte";
   import InstallDialog from "$lib/components/InstallDialog.svelte";
-  import { VoiceRecorder, decodeToMono16k, playCue, microphoneSupported, formatDuration } from "$lib/audio";
+  import { VoiceRecorder, decodeToMono16k, prepareForWhisper, looksDegraded, playCue, microphoneSupported, formatDuration } from "$lib/audio";
   import { WhisperClient, type EngineEvent } from "$lib/stt";
   import { DEFAULT_SETTINGS, loadSettings, persistSettings, resolveTheme } from "$lib/settings";
   import { clearNotes, listNotes, removeNote, saveNote } from "$lib/db";
@@ -167,6 +167,9 @@
         modelId: settings.model, language: settings.language, onEvent: applyEngineEvent
       });
       appendTranscript(text);
+      if (looksDegraded(text)) {
+        pushToast("Check that transcript", "The engine repeated itself. Switch to the Base model in Settings for a cleaner take.", "default");
+      }
       draft = { ...draft, durationSec: draft.durationSec + durationSec };
       markModelReady(settings.model);
       engine = { state: "ready", progress: 100, detail: "Cached and ready for offline use." };
@@ -195,8 +198,16 @@
         return;
       }
       elapsed = capture.durationSec;
-      const audio = await decodeToMono16k(capture.blob);
-      await transcribeAudio(audio, capture.durationSec);
+      const prepared = prepareForWhisper(capture.audio);
+      if (!prepared.speech || prepared.audio.length < 1600) {
+        phase = "error";
+        engine = {
+          ...engine,
+          error: "We didn’t hear any words. Check the right microphone is selected, unmute it, and speak a little closer."
+        };
+        return;
+      }
+      await transcribeAudio(prepared.audio, capture.durationSec);
     } catch (error) {
       const message = friendlyError(error);
       engine = { ...engine, state: "error", error: message, detail: message };
@@ -259,8 +270,12 @@
     phase = "processing";
     engine = { ...engine, state: "loading", progress: 0, detail: "Decoding your audio…", error: undefined };
     try {
-      const audio = await decodeToMono16k(file);
-      await transcribeAudio(audio, audio.length / 16000);
+      const decoded = await decodeToMono16k(file);
+      const prepared = prepareForWhisper(decoded);
+      if (!prepared.speech || prepared.audio.length < 1600) {
+        throw new Error("That audio appears to be silent — there are no spoken words in it.");
+      }
+      await transcribeAudio(prepared.audio, decoded.length / 16000);
     } catch (error) {
       const message = friendlyError(error);
       engine = { state: "error", progress: 0, detail: message, error: message };
